@@ -1,0 +1,564 @@
+mysql> DROP DATABASE IF EXISTS FINAL;
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+mysql> CREATE DATABASE FINAL;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE FINAL;
+Database changed
+mysql> CREATE TABLE Students(
+    ->StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->FirstName VARCHAR(50) NOT NULL,
+    ->LastName VARCHAR(50) NOT NULL,
+    ->Email VARCHAR(99) UNIQUE,
+    ->BirthDate DATE,
+    ->EnrollmentDate DATE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO Students (FirstName, LastName, Email, BirthDate, EnrollmentDate)
+    -> VALUES
+    -> ('John', 'Smith', 'john.smith@example.com', '2002-05-14', '2024-06-10'),
+    -> ('Emma', 'Johnson', 'emma.johnson@example.com', '2003-08-22', '2024-06-12'),
+    -> ('Liam', 'Brown', 'liam.brown@example.com', '2001-11-09', '2024-06-15'),
+    -> ('Olivia', 'Davis', 'olivia.davis@example.com', '2002-03-18', '2024-06-20'),
+    -> ('Noah', 'Wilson', 'noah.wilson@example.com', '2003-07-25', '2024-06-22'),
+    -> ('Ava', 'Taylor', 'ava.taylor@example.com', '2001-12-05', '2024-06-25'),
+    -> ('William', 'Anderson', 'william.anderson@example.com', '2002-09-13', '2024-07-01'),
+    -> ('Sophia', 'Thomas', 'sophia.thomas@example.com', '2003-04-30', '2024-07-05'),
+    -> ('James', 'Jackson', 'james.jackson@example.com', '2001-06-17', '2024-07-08'),
+    -> ('Isabella', 'White', 'isabella.white@example.com', '2002-10-21', '2024-07-12'),
+    -> ('Benjamin', 'Harris', 'benjamin.harris@example.com', '2003-02-11', '2024-07-15'),
+    -> ('Mia', 'Martin', 'mia.martin@example.com', '2001-09-28', '2024-07-18'),
+    -> ('Lucas', 'Thompson', 'lucas.thompson@example.com', '2002-01-16', '2024-07-20'),
+    -> ('Charlotte', 'Garcia', 'charlotte.garcia@example.com', '2003-12-08', '2024-07-25'),
+    -> ('Henry', 'Martinez', 'henry.martinez@example.com', '2001-04-03', '2024-07-30');
+Query OK, 15 rows affected (0.01 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> CREATE TABLE Departments(
+    -> DepartmentID INT AUTO_INCREMENT PRIMARY KEY,
+    -> DepartmentName VARCHAR(30) NOT NULL);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO Departments (DepartmentName)
+    -> VALUES('Computer Science'),
+    -> ('Commerce'),
+    -> ('Mechanical'),
+    -> ('Electronics'),
+    -> ('Mathematics');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql>
+mysql> CREATE TABLE Courses (
+    -> CourseID INT AUTO_INCREMENT PRIMARY KEY,
+    -> CourseName VARCHAR(50) NOT NULL,
+    -> DepartmentID INT,
+    -> Credits INT,
+    -> FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID));
+Query OK, 0 rows affected (0.04 sec)
+
+
+mysql> INSERT INTO Courses (CourseName, DepartmentID, Credits)
+    -> VALUES
+    -> ('Introduction to SQL',1,4),
+    -> ('Data Structures',1,4),
+    -> ('Advanced Database Systems',1,4),
+    -> ('Distributed Systems',1,4),
+    -> ('Machine Learning',1,4),
+    -> ('Compiler Design',1,4),
+    -> ('Cryptography and Security',1,3),
+    -> ('Cloud Computing',1,3),
+    -> ('VLSI Design',2,4),
+    -> ('Embedded Systems',2,4),
+    -> ('Digital Signal Processing',2,4),
+    -> ('Control Systems',2,3),
+    -> ('Fluid Dynamics',3,4),
+    -> ('Robotics and Automation',3,4),
+    -> ('Heat Transfer',3,3),
+    -> ('Financial Accounting',4,4),
+    -> ('Business Economics',4,3),
+    -> ('Real Analysis',5,4),
+    -> ('Numerical Methods',5,3),
+    -> ('Stochastic Processes',5,4);
+Query OK, 20 rows affected (0.00 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Instructors(
+    -> InstructorID INT AUTO_INCREMENT PRIMARY KEY,
+    -> FirstName VARCHAR(30) NOT NULL,
+    -> LastName VARCHAR(30) NOT NULL,
+    -> Email VARCHAR(50) UNIQUE,
+    -> DepartmentID INT,
+    -> Salary DECIMAL(10,2),
+    -> FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID) );
+Query OK, 0 rows affected (0.03 sec)
+
+
+mysql> INSERT INTO Employees (FirstName, LastName, Email, DepartmentID, Salary)
+    -> VALUES('John', 'Smith', 'john.smith@example.com', 1, 45000),
+    -> ('Emma', 'Johnson', 'emma.johnson@example.com', 2, 52000),
+    -> ('Liam', 'Brown', 'liam.brown@example.com', 3, 48000),
+    -> ('Olivia', 'Davis', 'olivia.davis@example.com', 1, 55000),
+    -> ('Noah', 'Wilson', 'noah.wilson@example.com', 2, 47000),
+    -> ('Ava', 'Taylor', 'ava.taylor@example.com', 3, 60000),
+    -> ('William', 'Anderson', 'william.anderson@example.com', 1, 58000),
+    -> ('Sophia', 'Thomas', 'sophia.thomas@example.com', 2, 62000),
+    -> ('James', 'Jackson', 'james.jackson@example.com', 3, 50000),
+    -> ('Isabella', 'White', 'isabella.white@example.com', 1, 53000),
+    -> ('Benjamin', 'Harris', 'benjamin.harris@example.com', 2, 65000),
+    -> ('Mia', 'Martin', 'mia.martin@example.com', 3, 49000),
+    -> ('Lucas', 'Thompson', 'lucas.thompson@example.com', 1, 57000),
+    -> ('Charlotte', 'Garcia', 'charlotte.garcia@example.com', 2, 61000),
+    -> ('Henry', 'Martinez', 'henry.martinez@example.com', 3, 54000);
+ERROR 1146 (42S02): Table 'final.employees' doesn't exist
+
+
+mysql> CREATE TABLE Enrollments (
+    -> EnrollmentID INT AUTO_INCREMENT PRIMARY KEY,
+    -> StudentID INT,
+    -> CourseID INT,
+    -> EnrollmentDate DATE,
+    -> FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    -> FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> INSERT INTO Enrollments (StudentID, CourseID, EnrollmentDate)
+    -> VALUES(1,1,'2022-08-01'),
+    -> (2,1,'2022-08-01'),
+    -> (3,1,'2022-08-02'),
+    -> (4,1,'2022-08-02'),
+    -> (7,1,'2023-08-01'),
+    -> (8,1,'2023-08-01'),
+    -> (9,1,'2023-08-02'),
+    -> (10,1,'2023-08-02'),
+    -> (11,1,'2023-08-03'),
+    -> (12,1,'2023-08-03'),
+    -> (13,1,'2024-08-01'),
+    -> (14,1,'2024-08-01'),
+    -> (17,1,'2024-08-03'),
+    -> (18,1,'2024-08-03'),
+    -> (19,1,'2024-08-04'),
+    -> (7,3,'2023-08-05'),
+    -> (8,4,'2023-08-06'),
+    -> (9,5,'2023-08-07'),
+    -> (10,6,'2023-08-08');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`final`.`enrollments`, CONSTRAINT `enrollments_ibfk_1` FOREIGN KEY (`StudentID`) REFERENCES `students` (`StudentID`))
+mysql>
+mysql>
+mysql>
+mysql> SELECT * FROM Students;
++-----------+-----------+----------+------------------------------+------------+----------------+
+| StudentID | FirstName | LastName | Email                        | BirthDate  | EnrollmentDate |
++-----------+-----------+----------+------------------------------+------------+----------------+
+|         1 | John      | Smith    | john.smith@example.com       | 2002-05-14 | 2024-06-10     |
+|         2 | Emma      | Johnson  | emma.johnson@example.com     | 2003-08-22 | 2024-06-12     |
+|         3 | Liam      | Brown    | liam.brown@example.com       | 2001-11-09 | 2024-06-15     |
+|         4 | Olivia    | Davis    | olivia.davis@example.com     | 2002-03-18 | 2024-06-20     |
+|         5 | Noah      | Wilson   | noah.wilson@example.com      | 2003-07-25 | 2024-06-22     |
+|         6 | Ava       | Taylor   | ava.taylor@example.com       | 2001-12-05 | 2024-06-25     |
+|         7 | William   | Anderson | william.anderson@example.com | 2002-09-13 | 2024-07-01     |
+|         8 | Sophia    | Thomas   | sophia.thomas@example.com    | 2003-04-30 | 2024-07-05     |
+|         9 | James     | Jackson  | james.jackson@example.com    | 2001-06-17 | 2024-07-08     |
+|        10 | Isabella  | White    | isabella.white@example.com   | 2002-10-21 | 2024-07-12     |
+|        11 | Benjamin  | Harris   | benjamin.harris@example.com  | 2003-02-11 | 2024-07-15     |
+|        12 | Mia       | Martin   | mia.martin@example.com       | 2001-09-28 | 2024-07-18     |
+|        13 | Lucas     | Thompson | lucas.thompson@example.com   | 2002-01-16 | 2024-07-20     |
+|        14 | Charlotte | Garcia   | charlotte.garcia@example.com | 2003-12-08 | 2024-07-25     |
+|        15 | Henry     | Martinez | henry.martinez@example.com   | 2001-04-03 | 2024-07-30     |
++-----------+-----------+----------+------------------------------+------------+----------------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Departments;
++--------------+------------------+
+| DepartmentID | DepartmentName   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Commerce         |
+|            3 | Mechanical       |
+|            4 | Electronics      |
+|            5 | Mathematics      |
++--------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Courses;
++----------+---------------------------+--------------+---------+
+| CourseID | CourseName                | DepartmentID | Credits |
++----------+---------------------------+--------------+---------+
+|        1 | Introduction to SQL       |            1 |       4 |
+|        2 | Data Structures           |            1 |       4 |
+|        3 | Advanced Database Systems |            1 |       4 |
+|        4 | Distributed Systems       |            1 |       4 |
+|        5 | Machine Learning          |            1 |       4 |
+|        6 | Compiler Design           |            1 |       4 |
+|        7 | Cryptography and Security |            1 |       3 |
+|        8 | Cloud Computing           |            1 |       3 |
+|        9 | VLSI Design               |            2 |       4 |
+|       10 | Embedded Systems          |            2 |       4 |
+|       11 | Digital Signal Processing |            2 |       4 |
+|       12 | Control Systems           |            2 |       3 |
+|       13 | Fluid Dynamics            |            3 |       4 |
+|       14 | Robotics and Automation   |            3 |       4 |
+|       15 | Heat Transfer             |            3 |       3 |
+|       16 | Financial Accounting      |            4 |       4 |
+|       17 | Business Economics        |            4 |       3 |
+|       18 | Real Analysis             |            5 |       4 |
+|       19 | Numerical Methods         |            5 |       3 |
+|       20 | Stochastic Processes      |            5 |       4 |
++----------+---------------------------+--------------+---------+
+20 rows in set (0.00 sec)
+
+mysql> SELECT * FROM Instructors;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM Enrollments;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> UPDATE Students
+    -> SET LastName = 'Updated'
+    -> WHERE StudentID = 21;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Departments
+    -> SET DepartmentName = 'Updated Department'
+    -> WHERE DepartmentID = 6;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Courses
+    -> SET CourseName = 'Updated Course'
+    -> WHERE CourseID = 21;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Instructors
+    -> SET Salary = 55000
+    -> WHERE InstructorID = 21;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> UPDATE Enrollments
+    -> SET EnrollmentDate = '2024-08-16'
+    -> WHERE EnrollmentID = 41;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> DELETE FROM Enrollments WHERE EnrollmentID = 41;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Instructors WHERE InstructorID = 21;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Courses WHERE CourseID = 21;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Students WHERE StudentID = 21;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> DELETE FROM Departments WHERE DepartmentID = 6;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT *
+    -> FROM Students
+    -> WHERE YEAR(EnrollmentDate) > 2022;
++-----------+-----------+----------+------------------------------+------------+----------------+
+| StudentID | FirstName | LastName | Email                        | BirthDate  | EnrollmentDate |
++-----------+-----------+----------+------------------------------+------------+----------------+
+|         1 | John      | Smith    | john.smith@example.com       | 2002-05-14 | 2024-06-10     |
+|         2 | Emma      | Johnson  | emma.johnson@example.com     | 2003-08-22 | 2024-06-12     |
+|         3 | Liam      | Brown    | liam.brown@example.com       | 2001-11-09 | 2024-06-15     |
+|         4 | Olivia    | Davis    | olivia.davis@example.com     | 2002-03-18 | 2024-06-20     |
+|         5 | Noah      | Wilson   | noah.wilson@example.com      | 2003-07-25 | 2024-06-22     |
+|         6 | Ava       | Taylor   | ava.taylor@example.com       | 2001-12-05 | 2024-06-25     |
+|         7 | William   | Anderson | william.anderson@example.com | 2002-09-13 | 2024-07-01     |
+|         8 | Sophia    | Thomas   | sophia.thomas@example.com    | 2003-04-30 | 2024-07-05     |
+|         9 | James     | Jackson  | james.jackson@example.com    | 2001-06-17 | 2024-07-08     |
+|        10 | Isabella  | White    | isabella.white@example.com   | 2002-10-21 | 2024-07-12     |
+|        11 | Benjamin  | Harris   | benjamin.harris@example.com  | 2003-02-11 | 2024-07-15     |
+|        12 | Mia       | Martin   | mia.martin@example.com       | 2001-09-28 | 2024-07-18     |
+|        13 | Lucas     | Thompson | lucas.thompson@example.com   | 2002-01-16 | 2024-07-20     |
+|        14 | Charlotte | Garcia   | charlotte.garcia@example.com | 2003-12-08 | 2024-07-25     |
+|        15 | Henry     | Martinez | henry.martinez@example.com   | 2001-04-03 | 2024-07-30     |
++-----------+-----------+----------+------------------------------+------------+----------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT c.CourseID, c.CourseName
+    -> FROM Courses AS c
+    -> JOIN Departments AS d
+    ->     ON c.DepartmentID = d.DepartmentID
+    -> WHERE d.DepartmentName = 'Mathematics'
+    -> LIMIT 5;
++----------+----------------------+
+| CourseID | CourseName           |
++----------+----------------------+
+|       18 | Real Analysis        |
+|       19 | Numerical Methods    |
+|       20 | Stochastic Processes |
++----------+----------------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT
+    ->     c.CourseID,
+    ->     c.CourseName,
+    ->     COUNT(DISTINCT e.StudentID) AS TotalStudents
+    -> FROM Courses AS c
+    -> JOIN Enrollments AS e
+    ->     ON c.CourseID = e.CourseID
+    -> GROUP BY c.CourseID, c.CourseName
+    -> HAVING COUNT(DISTINCT e.StudentID) > 5;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT s.StudentID, s.FirstName, s.LastName
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID
+    -> WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures')
+    -> GROUP BY s.StudentID, s.FirstName, s.LastName
+    -> HAVING COUNT(DISTINCT c.CourseName) = 2;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT DISTINCT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID
+    -> WHERE c.CourseName IN ('Introduction to SQL', 'Data Structures');
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT AVG(Credits) AS AverageCredits
+    -> FROM Courses;
++----------------+
+| AverageCredits |
++----------------+
+|         3.7000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT MAX(i.Salary) AS MaximumSalary
+    -> FROM Instructors AS i
+    -> JOIN Departments AS d
+    ->     ON i.DepartmentID = d.DepartmentID
+    -> WHERE d.DepartmentName = 'Computer Science';
++---------------+
+| MaximumSalary |
++---------------+
+|          NULL |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql> SELECT
+    ->     d.DepartmentID,
+    ->     d.DepartmentName,
+    ->     COUNT(DISTINCT e.StudentID) AS TotalStudents
+    -> FROM Departments AS d
+    -> LEFT JOIN Courses AS c
+    ->     ON d.DepartmentID = c.DepartmentID
+    -> LEFT JOIN Enrollments AS e
+    ->     ON c.CourseID = e.CourseID
+    -> GROUP BY d.DepartmentID, d.DepartmentName;
++--------------+------------------+---------------+
+| DepartmentID | DepartmentName   | TotalStudents |
++--------------+------------------+---------------+
+|            1 | Computer Science |             0 |
+|            2 | Commerce         |             0 |
+|            3 | Mechanical       |             0 |
+|            4 | Electronics      |             0 |
+|            5 | Mathematics      |             0 |
++--------------+------------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     c.CourseName
+    -> FROM Students AS s
+    -> INNER JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> INNER JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     c.CourseName
+    -> FROM Students AS s
+    -> LEFT JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> LEFT JOIN Courses AS c
+    ->     ON e.CourseID = c.CourseID;
++-----------+-----------+----------+------------+
+| StudentID | FirstName | LastName | CourseName |
++-----------+-----------+----------+------------+
+|         1 | John      | Smith    | NULL       |
+|         2 | Emma      | Johnson  | NULL       |
+|         3 | Liam      | Brown    | NULL       |
+|         4 | Olivia    | Davis    | NULL       |
+|         5 | Noah      | Wilson   | NULL       |
+|         6 | Ava       | Taylor   | NULL       |
+|         7 | William   | Anderson | NULL       |
+|         8 | Sophia    | Thomas   | NULL       |
+|         9 | James     | Jackson  | NULL       |
+|        10 | Isabella  | White    | NULL       |
+|        11 | Benjamin  | Harris   | NULL       |
+|        12 | Mia       | Martin   | NULL       |
+|        13 | Lucas     | Thompson | NULL       |
+|        14 | Charlotte | Garcia   | NULL       |
+|        15 | Henry     | Martinez | NULL       |
++-----------+-----------+----------+------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT DISTINCT
+    ->     s.StudentID,
+    ->     s.FirstName,
+    ->     s.LastName,
+    ->     s.Email
+    -> FROM Students AS s
+    -> JOIN Enrollments AS e
+    ->     ON s.StudentID = e.StudentID
+    -> WHERE e.CourseID IN (
+    ->     SELECT CourseID
+    ->     FROM Enrollments
+    ->     GROUP BY CourseID
+    ->     HAVING COUNT(DISTINCT StudentID) > 10
+    -> );
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     StudentID,
+    ->     FirstName,
+    ->     LastName,
+    ->     YEAR(EnrollmentDate) AS EnrollmentYear
+    -> FROM Students;
++-----------+-----------+----------+----------------+
+| StudentID | FirstName | LastName | EnrollmentYear |
++-----------+-----------+----------+----------------+
+|         1 | John      | Smith    |           2024 |
+|         2 | Emma      | Johnson  |           2024 |
+|         3 | Liam      | Brown    |           2024 |
+|         4 | Olivia    | Davis    |           2024 |
+|         5 | Noah      | Wilson   |           2024 |
+|         6 | Ava       | Taylor   |           2024 |
+|         7 | William   | Anderson |           2024 |
+|         8 | Sophia    | Thomas   |           2024 |
+|         9 | James     | Jackson  |           2024 |
+|        10 | Isabella  | White    |           2024 |
+|        11 | Benjamin  | Harris   |           2024 |
+|        12 | Mia       | Martin   |           2024 |
+|        13 | Lucas     | Thompson |           2024 |
+|        14 | Charlotte | Garcia   |           2024 |
+|        15 | Henry     | Martinez |           2024 |
++-----------+-----------+----------+----------------+
+15 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     InstructorID,
+    ->     CONCAT(FirstName, ' ', LastName) AS InstructorFullName
+    -> FROM Instructors;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     EnrollmentDate,
+    ->     COUNT(StudentID) AS DailyStudents,
+    ->     SUM(COUNT(StudentID)) OVER (
+    ->         ORDER BY EnrollmentDate
+    ->     ) AS RunningTotal
+    -> FROM Enrollments
+    -> GROUP BY EnrollmentDate
+    -> ORDER BY EnrollmentDate;
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT
+    ->     StudentID,
+    ->     FirstName,
+    ->     LastName,
+    ->     EnrollmentDate,
+    ->     CASE
+    ->         WHEN EnrollmentDate < DATE_SUB(CURDATE(), INTERVAL 4 YEAR)
+    ->             THEN 'Senior'
+    ->         ELSE 'Junior'
+    ->     END AS StudentStatus
+    -> FROM Students;
++-----------+-----------+----------+----------------+---------------+
+| StudentID | FirstName | LastName | EnrollmentDate | StudentStatus |
++-----------+-----------+----------+----------------+---------------+
+|         1 | John      | Smith    | 2024-06-10     | Junior        |
+|         2 | Emma      | Johnson  | 2024-06-12     | Junior        |
+|         3 | Liam      | Brown    | 2024-06-15     | Junior        |
+|         4 | Olivia    | Davis    | 2024-06-20     | Junior        |
+|         5 | Noah      | Wilson   | 2024-06-22     | Junior        |
+|         6 | Ava       | Taylor   | 2024-06-25     | Junior        |
+|         7 | William   | Anderson | 2024-07-01     | Junior        |
+|         8 | Sophia    | Thomas   | 2024-07-05     | Junior        |
+|         9 | James     | Jackson  | 2024-07-08     | Junior        |
+|        10 | Isabella  | White    | 2024-07-12     | Junior        |
+|        11 | Benjamin  | Harris   | 2024-07-15     | Junior        |
+|        12 | Mia       | Martin   | 2024-07-18     | Junior        |
+|        13 | Lucas     | Thompson | 2024-07-20     | Junior        |
+|        14 | Charlotte | Garcia   | 2024-07-25     | Junior        |
+|        15 | Henry     | Martinez | 2024-07-30     | Junior        |
++-----------+-----------+----------+----------------+---------------+
+15 rows in set (0.00 sec)
